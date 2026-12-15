@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const SALT = "oRjcRhah3fqWl9x205ZZVg==", ITER = 600000, KATEX = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js";
+  const SALT = "oRjcRhah3fqWl9x205ZZVg==", ITER = 600000, KATEX = "katex.min.js";
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
   const enc = new TextEncoder();
@@ -11,7 +11,7 @@
     nameKey = await crypto.subtle.importKey("raw", m.slice(32), {name: "HMAC", hash: "SHA-256"}, false, ["sign"]); }
   async function get(p) { if (cache.has(p)) return cache.get(p);
     const pr = (async () => { const name = hex(await crypto.subtle.sign("HMAC", nameKey, enc.encode(p))).slice(0, 40);
-      const r = await fetch("v/" + name, {cache: "force-cache"}); if (!r.ok) throw new Error("missing " + r.status);
+      const r = await fetch("v/" + name + "?v=5d8902f37699", {cache: "force-cache"}); if (!r.ok) throw new Error("missing " + r.status);
       const buf = new Uint8Array(await r.arrayBuffer());
       return crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12), additionalData: enc.encode(p)}, encKey, buf.slice(12)); })();
     cache.set(p, pr); pr.catch(() => cache.delete(p)); return pr; }

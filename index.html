@@ -1,16 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>ML Zero to Hero</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="katex.css">
 <style>html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style id="gatecss">
 :root{--bg:#F3F5FA;--surface:#fff;--ink:#121929;--muted:#5A6477;--line:#D7DDE8;--accent:#2B55E6;--bad:#CF3F3F}
 @media (prefers-color-scheme:dark){:root{--bg:#0C1019;--surface:#141A27;--ink:#E7EBF3;--muted:#93A0B6;--line:#283146;--accent:#7D9CFF;--bad:#FF7C7C;color-scheme:dark}}
-body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
 #gate{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 16px}
 #gateform{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;gap:14px}
 #gate h1{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.03em}#gate p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
@@ -20,8 +19,14 @@ body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque","Av
 #gate label.keep{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted)}
 #gatemsg{min-height:1.3em;font-size:.86rem;color:var(--muted)}#gatemsg.err{color:var(--bad)}
 #gate small{color:var(--muted);font-size:.76rem}#gate a{color:inherit}
+#gate{box-sizing:border-box;background-image:radial-gradient(circle at 50% 25%,#8c7cff22,transparent 58%),radial-gradient(#7872ab30 .9px,transparent 1.1px);background-size:auto,20px 20px}
+#gateform{box-sizing:border-box;box-shadow:0 12px 52px #28265a12;width:min(430px,100%);padding:clamp(22px,6vw,36px);border-radius:22px}
+#gate h1{font-size:1.75rem;line-height:1.16;letter-spacing:-.05em}
+#gatepw{box-sizing:border-box;min-width:0}#gatebtn{background:#5341cd;color:#fff}#gateform label input{accent-color:#5341cd}
+#gateform .eyebrow{display:flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:650;color:var(--muted)}
 </style></head><body>
 <div id="gate"><form id="gateform" autocomplete="off">
+<div class="eyebrow"><svg width="37" height="37" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5442ce"/><path fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round" d="M6 22l7-12 5 9 4-7 5 10H6Z"/><circle cx="21" cy="7" r="2.3" fill="#ffa368"/></svg>Private study desk</div>
 <h1>ML Zero to Hero</h1>
 <p>This study site is private. Enter the password you were given.</p>
 <input id="gatepw" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" required>
@@ -30,5 +35,5 @@ body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque","Av
 <div id="gatemsg" role="status"></div>
 <small>Made by <a href="https://github.com/BhaveshY" rel="noopener">Bhavesh Yeole</a></small>
 </form></div>
-<script src="gate.js"></script>
+<script src="gate.js?v=5d8902f37699"></script>
 </body></html>
