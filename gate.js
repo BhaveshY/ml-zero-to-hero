@@ -11,7 +11,7 @@
     nameKey = await crypto.subtle.importKey("raw", m.slice(32), {name: "HMAC", hash: "SHA-256"}, false, ["sign"]); }
   async function get(p) { if (cache.has(p)) return cache.get(p);
     const pr = (async () => { const name = hex(await crypto.subtle.sign("HMAC", nameKey, enc.encode(p))).slice(0, 40);
-      const r = await fetch("v/" + name + "?v=1474941263a6", {cache: "force-cache"}); if (!r.ok) throw new Error("missing " + r.status);
+      const r = await fetch("v/" + name + "?v=695e10ad6b76", {cache: "force-cache"}); if (!r.ok) throw new Error("missing " + r.status);
       const buf = new Uint8Array(await r.arrayBuffer());
       return crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12), additionalData: enc.encode(p)}, encKey, buf.slice(12)); })();
     cache.set(p, pr); pr.catch(() => cache.delete(p)); return pr; }
